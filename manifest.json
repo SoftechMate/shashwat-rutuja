@@ -1,0 +1,20 @@
+{
+  "name": "Shashwat Weds Rutuja",
+  "short_name": "Shashwat & Rutuj",
+  "start_url": "/shashwat-rutuja/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "https://github.com/SoftechMate/shashwat-rutuja/sr.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://github.com/SoftechMate/shashwat-rutuja/sr.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
