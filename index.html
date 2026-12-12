@@ -7,6 +7,7 @@
 <meta name="description" content="Wedding of Shashwat and Rutuja on 27th Dec 2026 in Chikhli, Maharashtra" />
 <title>शाश्वत &amp; ऋतुजा – शुभविवाह | Shashwat &amp; Rutuja Wedding Invitation</title>
 <meta property="og:image" content="./sr.png">
+<meta property="og:image" content="./srmd.png">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Mukta:wght@300;400;600&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
@@ -75,15 +76,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @keyframes shine{to{background-position:-220% 0}}
 body:not(.opened) .names span{animation-play-state:paused}
 .en-names{font-family:var(--serif);font-size:1.5rem;letter-spacing:.06em;margin-top:4px}
-.datebox{display:inline-grid;gap:2px;margin-top:26px;padding:16px 30px;border:1.5px solid var(--gold);border-radius:60px;background:rgba(36,11,69,.5);backdrop-filter:blur(4px)}
+.datebox{display:inline-grid;gap:2px;margin-top:26px;padding:16px 30px;border:1.5px solid var(--gold);border-radius:60px;background:rgba(36,11,69,.5);backdrop-filter:blur(4px);position:relative;overflow:hidden}
+.date-details{display:grid;gap:2px}
 .datebox b{font-family:var(--deva);font-size:1.35rem;color:var(--paper);font-weight:400}
 .datebox span{font-size:.95rem}
+.scratch-layer{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;touch-action:none;cursor:grab}
+.scratch-layer:active{cursor:grabbing}
+canvas.scratch-layer:focus-visible{outline:3px solid var(--saffron);outline-offset:-5px}
 .cue{display:block;width:26px;height:44px;border:2px solid var(--gold);border-radius:20px;margin:34px auto 0;position:relative}
 .cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
 @keyframes wheel{to{transform:translateY(16px);opacity:0}}
 /* petals */
 #petals{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
-.petal{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;background:radial-gradient(circle at 30% 30%,#ffd04a,var(--saffron));
+.petal{position:absolute;top:-30px;width:26px;height:26px;background:
+  radial-gradient(circle at 50% 50%,var(--gold) 0 7%,transparent 9%),
+  radial-gradient(ellipse 25% 36% at 50% 18%,#fff 68%,transparent 100%),
+  radial-gradient(ellipse 25% 36% at 80% 40%,#fff 68%,transparent 100%),
+  radial-gradient(ellipse 25% 36% at 68% 77%,#fff 68%,transparent 100%),
+  radial-gradient(ellipse 25% 36% at 32% 77%,#fff 68%,transparent 100%),
+  radial-gradient(ellipse 25% 36% at 20% 40%,#fff 68%,transparent 100%);
   animation:fall linear forwards;opacity:.9}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 
@@ -215,6 +226,7 @@ footer .rights{margin-top:18px;padding-top:14px;border-top:1px solid rgba(217,16
 <header class="hero" id="top">
   <svg class="mandala" viewBox="-100 -100 200 200" fill="none" stroke="#d9a441" stroke-width=".6" aria-hidden="true"><g id="m"></g></svg>
   <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="deva">॥ श्री गणेशाय नमः ॥</div>
   <!-- <div class="toran" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div> -->
   <div class="hero-inner">
     <div style="text-align: center;">
@@ -225,7 +237,10 @@ footer .rights{margin-top:18px;padding-top:14px;border-top:1px solid rgba(217,16
     <p class="lead">With joy, we invite you to the wedding of</p>
     <h1 class="names"><span>शाश्वत</span><span class="amp">weds</span><span>ऋतुजा</span></h1>
     <p class="en-names">Shashwat &amp; Dr. Rutuja</p>
-    <div class="datebox"><b>सोमवार, २८ डिसेंबर २०२६</b><span>सकाळी ११ वा. १९ मि.</span><span>रामा रिसॉर्ट, चिखली</span></div>
+    <div class="datebox" aria-live="polite">
+      <div class="date-details" aria-hidden="true"><b>सोमवार, २८ डिसेंबर २०२६</b><span>सकाळी ११ वा. १९ मि.</span><span>रामा रिसॉर्ट, चिखली</span></div>
+      <canvas class="scratch-layer" role="button" tabindex="0" aria-label="Scratch to reveal the wedding date"></canvas>
+    </div>
     <a class="scrollhint" href="#blessing" aria-label="Scroll down for more"><span>Scroll down for more<br><i class="mr">खाली स्क्रोल करा</i></span><b></b><b></b></a>
   </div>
 </header>
@@ -328,7 +343,7 @@ footer .rights{margin-top:18px;padding-top:14px;border-top:1px solid rgba(217,16
   var st=document.getElementById('stars');
   for(var k=0;k<38;k++){var d=document.createElement('i');d.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:'+Math.random()*4+'s';st.appendChild(d)}
 })();
-// Falling marigold petals
+// Falling jasmine blossoms
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function petals(count){
   if(reduce)return;
@@ -376,6 +391,65 @@ function tick(){
   for(var k in v){if(prev[k]!==v[k]){var el=document.getElementById('c'+k);el.textContent=v[k];el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');prev[k]=v[k]}}
 }
 tick();setInterval(tick,1000);
+// Scratch away the cover to reveal the wedding date
+var dateDetails=document.querySelector('.date-details');
+var scratchCanvas=document.querySelector('.scratch-layer');
+var scratchContext=scratchCanvas.getContext('2d');
+var scratching=false,revealed=false,scratchChecks=0;
+var scratchRect=scratchCanvas.getBoundingClientRect();
+var scratchDpr=window.devicePixelRatio||1;
+scratchCanvas.width=Math.round(scratchRect.width*scratchDpr);
+scratchCanvas.height=Math.round(scratchRect.height*scratchDpr);
+scratchContext.scale(scratchDpr,scratchDpr);
+var scratchGradient=scratchContext.createLinearGradient(0,0,scratchRect.width,scratchRect.height);
+scratchGradient.addColorStop(0,'#f1d48a');
+scratchGradient.addColorStop(.5,'#d9a441');
+scratchGradient.addColorStop(1,'#f1d48a');
+scratchContext.fillStyle=scratchGradient;
+scratchContext.fillRect(0,0,scratchRect.width,scratchRect.height);
+scratchContext.fillStyle='#240b45';
+scratchContext.textAlign='center';
+scratchContext.textBaseline='middle';
+scratchContext.font='600 16px Mukta, sans-serif';
+scratchContext.fillText('Scratch to reveal the date',scratchRect.width/2,scratchRect.height/2);
+function revealDate(){
+  if(revealed)return;
+  revealed=true;
+  dateDetails.setAttribute('aria-hidden','false');
+  scratchCanvas.remove();
+}
+function scratchAt(e){
+  var rect=scratchCanvas.getBoundingClientRect();
+  var x=e.clientX-rect.left,y=e.clientY-rect.top;
+  scratchContext.globalCompositeOperation='destination-out';
+  scratchContext.beginPath();
+  scratchContext.arc(x,y,18,0,Math.PI*2);
+  scratchContext.fill();
+  scratchChecks++;
+  if(scratchChecks%4===0)checkScratchProgress();
+}
+function checkScratchProgress(){
+  var pixels=scratchContext.getImageData(0,0,scratchCanvas.width,scratchCanvas.height).data;
+  var cleared=0,total=0,step=Math.max(1,Math.floor(10*scratchDpr));
+  for(var py=0;py<scratchCanvas.height;py+=step){
+    for(var px=0;px<scratchCanvas.width;px+=step){
+      if(pixels[(py*scratchCanvas.width+px)*4+3]<128)cleared++;
+      total++;
+    }
+  }
+  if(cleared/total>=.4)revealDate();
+}
+scratchCanvas.addEventListener('pointerdown',function(e){
+  scratching=true;
+  scratchCanvas.setPointerCapture(e.pointerId);
+  scratchAt(e);
+});
+scratchCanvas.addEventListener('pointermove',function(e){if(scratching)scratchAt(e)});
+scratchCanvas.addEventListener('pointerup',function(){scratching=false;checkScratchProgress()});
+scratchCanvas.addEventListener('pointercancel',function(){scratching=false});
+scratchCanvas.addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();revealDate()}
+});
 // Hearts on photo tap
 document.querySelectorAll('.ph').forEach(function(f){f.addEventListener('click',function(e){
   if(reduce)return;
